@@ -1,0 +1,39 @@
+import os
+import re
+
+# Function to validate email
+def validate_email(email):
+    # Basic email pattern
+    pattern = r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+    return re.match(pattern, email) is not None
+
+
+# Take input from user
+email_input = input("Enter an email address: ")
+
+# Validate email
+is_valid = validate_email(email_input)
+
+# Create output folder if it doesn't exist
+folder_name = "output"
+if not os.path.exists(folder_name):
+    os.makedirs(folder_name)
+
+# File path
+file_path = os.path.join(folder_name, "email_validation_result.txt")
+
+# Save result to file
+with open(file_path, "w") as file:
+    file.write(f"Entered Email: {email_input}\n")
+    if is_valid:
+        file.write("Result: Valid Email Address\n")
+    else:
+        file.write("Result: Invalid Email Address\n")
+
+# Display result
+if is_valid:
+    print("Valid Email Address ✅")
+else:
+    print("Invalid Email Address ❌")
+
+print("Output saved successfully in", file_path)

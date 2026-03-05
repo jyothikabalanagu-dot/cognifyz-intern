@@ -1,0 +1,67 @@
+import random
+import os
+from datetime import datetime
+
+def number_guesser():
+    print("🎯 Welcome to the Number Guesser Game!")
+
+    # Get range from user
+    while True:
+        try:
+            lower = int(input("Enter the lower bound: "))
+            upper = int(input("Enter the upper bound: "))
+            if lower >= upper:
+                print("⚠ Lower bound must be less than upper bound.")
+                continue
+            break
+        except ValueError:
+            print("❌ Please enter valid integers.")
+
+    secret_number = random.randint(lower, upper)
+    attempts = 0
+    game_log = []
+
+    game_log.append("Number Guesser Game")
+    game_log.append(f"Date & Time: {datetime.now()}")
+    game_log.append(f"Range: {lower} to {upper}\n")
+
+    print(f"\nGuess a number between {lower} and {upper}")
+
+    while True:
+        try:
+            guess = int(input("Enter your guess: "))
+            attempts += 1
+
+            if guess < lower or guess > upper:
+                print("⚠ Guess is outside the range!")
+                game_log.append(f"Attempt {attempts}: {guess} - Out of Range")
+                continue
+
+            if guess < secret_number:
+                print("📉 Too low!")
+                game_log.append(f"Attempt {attempts}: {guess} - Too Low")
+            elif guess > secret_number:
+                print("📈 Too high!")
+                game_log.append(f"Attempt {attempts}: {guess} - Too High")
+            else:
+                print(f"🎉 Correct! You guessed it in {attempts} attempts.")
+                game_log.append(f"Attempt {attempts}: {guess} - Correct")
+                game_log.append(f"\nTotal Attempts: {attempts}")
+                break
+
+        except ValueError:
+            print("❌ Please enter a valid number.")
+            game_log.append(f"Attempt {attempts + 1}: Invalid Input")
+
+    # Create output folder if not exists
+    if not os.path.exists("output"):
+        os.makedirs("output")
+
+    # Save results to file
+    with open("output/result.txt", "w") as file:
+        file.write("\n".join(game_log))
+
+    print("📁 Game results saved in output/result.txt")
+
+if __name__ == "__main__":
+    number_guesser()

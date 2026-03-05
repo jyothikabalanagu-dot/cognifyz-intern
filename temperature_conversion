@@ -1,0 +1,42 @@
+import os
+
+# Function to convert temperature
+def convert_temperature(temp, unit):
+    if unit.upper() == "C":
+        converted = (temp * 9/5) + 32
+        return converted, "F"
+    elif unit.upper() == "F":
+        converted = (temp - 32) * 5/9
+        return converted, "C"
+    else:
+        return None, None
+
+
+# Take user input
+try:
+    temperature = float(input("Enter temperature value: "))
+    unit = input("Enter unit (C for Celsius, F for Fahrenheit): ")
+
+    converted_temp, converted_unit = convert_temperature(temperature, unit)
+
+    if converted_temp is None:
+        print("Invalid unit entered. Please enter C or F only.")
+    else:
+        # Create output folder if it doesn't exist
+        folder_name = "output"
+        if not os.path.exists(folder_name):
+            os.makedirs(folder_name)
+
+        # File path
+        file_path = os.path.join(folder_name, "temperature_result.txt")
+
+        # Save result to file
+        with open(file_path, "w") as file:
+            file.write(f"Original Temperature: {temperature}°{unit.upper()}\n")
+            file.write(f"Converted Temperature: {converted_temp:.2f}°{converted_unit}\n")
+
+        print(f"Converted Temperature: {converted_temp:.2f}°{converted_unit}")
+        print("Output saved successfully in", file_path)
+
+except ValueError:
+    print("Please enter a valid numeric temperature value.")

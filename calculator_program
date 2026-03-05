@@ -1,0 +1,52 @@
+import os
+
+# Function to perform calculation
+def calculate(num1, num2, operator):
+    if operator == "+":
+        return num1 + num2
+    elif operator == "-":
+        return num1 - num2
+    elif operator == "*":
+        return num1 * num2
+    elif operator == "/":
+        if num2 == 0:
+            return "Error: Division by zero is not allowed."
+        return num1 / num2
+    elif operator == "%":
+        if num2 == 0:
+            return "Error: Modulo by zero is not allowed."
+        return num1 % num2
+    else:
+        return "Error: Invalid operator."
+
+
+try:
+    # Taking user input
+    number1 = float(input("Enter first number: "))
+    number2 = float(input("Enter second number: "))
+    operator = input("Enter operator (+, -, *, /, %): ")
+
+    # Perform calculation
+    result = calculate(number1, number2, operator)
+
+    # Create output folder if not exists
+    folder_name = "output"
+    if not os.path.exists(folder_name):
+        os.makedirs(folder_name)
+
+    # File path
+    file_path = os.path.join(folder_name, "calculator_result.txt")
+
+    # Save result to file
+    with open(file_path, "w") as file:
+        file.write(f"First Number: {number1}\n")
+        file.write(f"Second Number: {number2}\n")
+        file.write(f"Operator: {operator}\n")
+        file.write(f"Result: {result}\n")
+
+    # Display result
+    print("Result:", result)
+    print("Output saved successfully in", file_path)
+
+except ValueError:
+    print("Please enter valid numeric values.")

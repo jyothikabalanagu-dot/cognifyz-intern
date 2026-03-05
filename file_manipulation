@@ -1,0 +1,64 @@
+import os
+import string
+from datetime import datetime
+
+def count_words_in_file(input_file):
+    word_count = {}
+
+    try:
+        with open(input_file, "r", encoding="utf-8") as file:
+            text = file.read().lower()
+
+            # Remove punctuation
+            text = text.translate(str.maketrans("", "", string.punctuation))
+
+            words = text.split()
+
+            for word in words:
+                if word in word_count:
+                    word_count[word] += 1
+                else:
+                    word_count[word] = 1
+
+        return word_count
+
+    except FileNotFoundError:
+        print("File not found. Please check the file name.")
+        return None
+
+
+def main():
+    print("Word Count Program")
+
+    input_file = input("Enter the name of the text file (with .txt): ")
+
+    word_count = count_words_in_file(input_file)
+
+    if word_count is None:
+        return
+
+    # Sort words alphabetically
+    sorted_words = sorted(word_count.items())
+
+    print("\nWord Counts (Alphabetical Order):")
+    for word, count in sorted_words:
+        print(f"{word} : {count}")
+
+    # Create output folder if not exists
+    if not os.path.exists("output"):
+        os.makedirs("output")
+
+    # Save results to file
+    with open("output/word_count_result.txt", "w", encoding="utf-8") as file:
+        file.write("Word Count Program\n")
+        file.write(f"Date & Time: {datetime.now()}\n\n")
+        file.write("Word Counts (Alphabetical Order):\n")
+
+        for word, count in sorted_words:
+            file.write(f"{word} : {count}\n")
+
+    print("\nResult saved in output/word_count_result.txt")
+
+
+if __name__ == "__main__":
+    main()
